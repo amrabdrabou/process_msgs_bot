@@ -9,8 +9,16 @@ class Settings(BaseSettings):
     discord_guild_id: int | None = None
 
     database_url: str  # postgresql+asyncpg://user:pass@host/dbname
-    anthropic_api_key: str
+
+    # ── LLM provider ──────────────────────────────────────────────────────────
+    # Supported values: "anthropic", "openai"
+    llm_provider: str = "anthropic"
+
+    anthropic_api_key: str | None = None
     anthropic_model: str = "claude-sonnet-4-6"
+
+    openai_api_key: str | None = None
+    openai_model: str = "gpt-4o"
 
     # Used only on first run when no channel state exists
     default_message_limit: int = 100

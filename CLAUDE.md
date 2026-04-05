@@ -31,8 +31,11 @@ No test runner or linter config is set up; use standard Python conventions.
 | `DISCORD_TOKEN` | Yes | Bot token from the Developer Portal |
 | `DISCORD_GUILD_ID` | No | Sync commands to one guild instantly; omit for global (≤1 hour) |
 | `DATABASE_URL` | Yes | Must use asyncpg driver: `postgresql+asyncpg://user:pass@host/db` |
-| `ANTHROPIC_API_KEY` | Yes | Anthropic API key |
+| `LLM_PROVIDER` | No | `anthropic` (default) or `openai` |
+| `ANTHROPIC_API_KEY` | If provider=anthropic | Anthropic API key |
 | `ANTHROPIC_MODEL` | No | Default: `claude-sonnet-4-6` |
+| `OPENAI_API_KEY` | If provider=openai | OpenAI API key |
+| `OPENAI_MODEL` | No | Default: `gpt-4o` (must support structured outputs) |
 | `DEFAULT_MESSAGE_LIMIT` | No | Messages fetched on first run. Default: `100` |
 
 ## Architecture
